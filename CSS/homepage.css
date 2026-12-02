@@ -1,9 +1,17 @@
 
-/* =========================================
+/* ========================================
    DKM GRAPHICS - MAIN STYLESHEET
-   ========================================= */
 
-/* Color palette */
+   Color palette:
+   Navy:        #101827
+   Electric:    #3985ED
+   Light gray:  #F4F6FA
+   White:       #FFFFFF
+======================================== */
+
+
+/* ---------- Color variables ---------- */
+
 :root {
   --navy: #101827;
   --navy-light: #263449;
@@ -16,13 +24,10 @@
   --border: #D5DCE7;
 }
 
-/* =========================================
-   GLOBAL STYLES
-   ========================================= */
 
-*, 
-*::before, 
-*::after {
+/* ---------- Global styles ---------- */
+
+* {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -33,16 +38,11 @@ html {
 }
 
 body {
+  font-family: Arial, Helvetica, sans-serif;
   background-color: var(--white);
   color: var(--text);
-  font-family: Arial, Helvetica, sans-serif;
   font-size: 16px;
   line-height: 1.6;
-}
-
-img {
-  max-width: 100%;
-  height: auto;
 }
 
 a {
@@ -54,62 +54,50 @@ a:hover {
   color: var(--blue-hover);
 }
 
-h1,
-h2,
-h3 {
-  color: var(--navy);
-  line-height: 1.2;
+img {
+  max-width: 100%;
+  height: auto;
 }
 
-p {
-  line-height: 1.7;
-}
 
-/* =========================================
+/* ========================================
    HEADER AND NAVIGATION
-   ========================================= */
+======================================== */
 
 .site-header {
   background-color: var(--navy);
   color: var(--white);
-  padding: 15px 5%;
+  width: 100%;
+  padding: 18px 6%;
 }
 
 .topnav {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
   max-width: 1200px;
   margin: 0 auto;
-  gap: 20px;
 }
 
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.brand img {
-  width: 65px;
-  height: 65px;
-  object-fit: contain;
-}
-
-.brand h1 {
   color: var(--white);
   font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 1px;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 25px;
+  flex-wrap: wrap;
+  gap: 28px;
 }
 
 .nav-links a {
   color: var(--white);
-  font-weight: bold;
+  font-weight: 600;
   transition: color 0.2s ease;
 }
 
@@ -118,98 +106,105 @@ p {
   color: var(--blue);
 }
 
-/* =========================================
+
+/* ========================================
    HERO SECTION
-   ========================================= */
+======================================== */
 
 .hero {
-  background-color: var(--light-gray);
-  padding: 90px 20px;
+  background-color: var(--navy);
+  color: var(--white);
   text-align: center;
+  padding: 100px 20px 110px;
 }
 
 .hero h1 {
-  font-size: 2.8rem;
-  margin-bottom: 20px;
+  max-width: 900px;
+  margin: 0 auto 20px;
+  font-size: clamp(2.3rem, 5vw, 3.8rem);
+  line-height: 1.15;
+  font-weight: 800;
 }
 
 .hero p {
-  max-width: 750px;
-  margin: 0 auto 25px;
-  color: var(--muted);
+  max-width: 700px;
+  margin: 0 auto 30px;
+  color: #D6DEEA;
   font-size: 1.15rem;
 }
 
-.hero-buttons {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 15px;
+.hero img {
+  max-width: 220px;
+  margin-bottom: 25px;
+  border-radius: 12px;
 }
 
-/* =========================================
+
+/* ========================================
    BUTTONS
-   ========================================= */
+======================================== */
 
 .button,
-.submit-button {
+.button-primary,
+.button-secondary {
   display: inline-block;
-  padding: 13px 25px;
-  background-color: var(--blue);
-  color: var(--white);
-  border: none;
+  padding: 13px 26px;
   border-radius: 6px;
-  font-size: 16px;
-  font-weight: bold;
-  text-align: center;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
+  font-weight: 700;
+  transition: background-color 0.2s ease,
+              transform 0.2s ease;
 }
 
-.button:hover,
-.submit-button:hover {
+.button-primary {
+  background-color: var(--blue);
+  color: var(--white);
+}
+
+.button-primary:hover {
   background-color: var(--blue-hover);
   color: var(--white);
+  transform: translateY(-2px);
 }
 
 .button-secondary {
   background-color: transparent;
-  color: var(--navy);
-  border: 2px solid var(--navy);
+  border: 2px solid var(--blue);
+  color: var(--blue);
 }
 
 .button-secondary:hover {
-  background-color: var(--navy);
+  background-color: var(--blue);
   color: var(--white);
 }
 
-/* =========================================
-   GENERAL CONTENT SECTIONS
-   ========================================= */
+
+/* ========================================
+   GENERAL SECTIONS
+======================================== */
 
 section {
-  padding: 70px 20px;
+  padding: 75px 6%;
 }
 
-.section-heading {
+section h2 {
+  color: var(--navy);
   text-align: center;
-  margin-bottom: 40px;
-}
-
-.section-heading h2 {
   font-size: 2.2rem;
-  margin-bottom: 12px;
+  margin-bottom: 15px;
 }
 
-.section-heading p {
-  max-width: 700px;
-  margin: 0 auto;
+section > p {
+  max-width: 750px;
+  margin: 0 auto 35px;
+  text-align: center;
   color: var(--muted);
+  font-size: 1.05rem;
 }
 
-/* =========================================
+
+/* ========================================
    SERVICES SECTION
-   ========================================= */
+======================================== */
 
 .services {
   background-color: var(--white);
@@ -217,39 +212,42 @@ section {
 
 .service-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 25px;
-  max-width: 1100px;
-  margin: 0 auto;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  max-width: 1200px;
+  margin: 40px auto 0;
 }
 
 .service-card {
-  padding: 30px;
   background-color: var(--light-gray);
-  border: 1px solid var(--border);
+  padding: 30px 22px;
   border-radius: 10px;
+  border: 1px solid var(--border);
   text-align: center;
   transition: transform 0.2s ease,
               box-shadow 0.2s ease;
 }
 
 .service-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 20px rgba(16, 24, 39, 0.08);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(16, 24, 39, 0.09);
 }
 
 .service-card h3 {
-  font-size: 1.3rem;
+  color: var(--navy);
   margin-bottom: 12px;
+  font-size: 1.2rem;
 }
 
 .service-card p {
   color: var(--muted);
+  font-size: 0.95rem;
 }
 
-/* =========================================
+
+/* ========================================
    PORTFOLIO SECTION
-   ========================================= */
+======================================== */
 
 .portfolio {
   background-color: var(--light-gray);
@@ -259,31 +257,22 @@ section {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 25px;
-  max-width: 1100px;
-  margin: 0 auto;
+  max-width: 1000px;
+  margin: 40px auto 0;
 }
 
 .portfolio-card {
-  overflow: hidden;
   background-color: var(--white);
   border: 1px solid var(--border);
   border-radius: 10px;
+  padding: 28px;
   text-align: center;
-}
-
-.portfolio-card img {
-  display: block;
-  width: 100%;
-  height: 260px;
-  object-fit: cover;
-}
-
-.portfolio-card-content {
-  padding: 25px;
+  box-shadow: 0 4px 15px rgba(16, 24, 39, 0.04);
 }
 
 .portfolio-card h3 {
-  margin-bottom: 10px;
+  color: var(--navy);
+  margin-bottom: 12px;
 }
 
 .portfolio-card p {
@@ -291,86 +280,93 @@ section {
   margin-bottom: 18px;
 }
 
-/* =========================================
-   PROCESS SECTION
-   ========================================= */
+.portfolio-card img {
+  display: block;
+  width: 100%;
+  max-width: 350px;
+  height: 250px;
+  object-fit: contain;
+  margin: 20px auto 0;
+  border-radius: 8px;
+  background-color: var(--white);
+}
+
+
+/* ========================================
+   ABOUT SECTION
+======================================== */
+
+.about {
+  background-color: var(--white);
+}
+
+.about p {
+  max-width: 850px;
+  margin: 0 auto;
+  color: var(--muted);
+  text-align: center;
+  font-size: 1.05rem;
+}
+
+
+/* ========================================
+   DEVELOPMENT PROCESS
+======================================== */
 
 .process {
-  background-color: var(--white);
+  background-color: var(--light-gray);
 }
 
 .process-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  gap: 22px;
   max-width: 1100px;
-  margin: 0 auto;
+  margin: 40px auto 0;
 }
 
 .process-card {
-  padding: 25px;
-  background-color: var(--light-gray);
+  background-color: var(--white);
+  padding: 25px 20px;
   border-radius: 10px;
   text-align: center;
+  border: 1px solid var(--border);
 }
 
 .process-card h3 {
+  color: var(--blue);
   margin-bottom: 10px;
 }
 
 .process-card p {
   color: var(--muted);
+  font-size: 0.95rem;
 }
 
-/* =========================================
-   ABOUT SECTION
-   ========================================= */
 
-.about {
-  background-color: var(--light-gray);
-  text-align: center;
-}
-
-.about-content {
-  max-width: 850px;
-  margin: 0 auto;
-}
-
-.about-content p {
-  color: var(--muted);
-  margin-bottom: 15px;
-}
-
-/* =========================================
-   CALL TO ACTION SECTION
-   ========================================= */
+/* ========================================
+   CALL TO ACTION
+======================================== */
 
 .cta-section {
   background-color: var(--navy);
   color: var(--white);
-  padding: 65px 20px;
   text-align: center;
 }
 
 .cta-section h2 {
   color: var(--white);
-  font-size: 2.2rem;
-  margin-bottom: 15px;
 }
 
 .cta-section p {
-  max-width: 700px;
-  margin: 0 auto 25px;
-  color: #E1E7F0;
+  color: #D6DEEA;
+  margin-bottom: 25px;
 }
 
-.cta-section .button {
-  background-color: var(--blue);
-}
 
-/* =========================================
+/* ========================================
    CONTACT PAGE
-   ========================================= */
+======================================== */
 
 .contact-section {
   background-color: var(--light-gray);
@@ -392,60 +388,74 @@ section {
 .contact-intro p {
   color: var(--muted);
   font-size: 1.05rem;
-  text-align: center;
 }
 
+
+/* Contact form container */
+
 .contact-form {
-  display: block;
+  max-width: 650px;
   width: 100%;
-  max-width: 500px;
   margin: 0 auto;
   padding: 30px;
   background-color: var(--white);
   border: 1px solid var(--border);
   border-radius: 10px;
-  box-shadow: 0 5px 20px rgba(16, 24, 39, 0.08);
-  text-align: center;
+  box-shadow: 0 5px 20px rgba(16, 24, 39, 0.06);
 }
 
+
+/* Individual form fields */
+
 .form-group {
-  width: 100%;
-  margin-bottom: 22px;
-  text-align: center;
+  margin-bottom: 20px;
 }
 
 .form-group label {
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: 7px;
   color: var(--navy);
-  font-weight: bold;
-  font-size: 17px;
-  text-align: center;
+  font-weight: 700;
+  font-size: 1rem;
 }
 
-.form-group input,
-.form-group textarea {
+
+/* Text inputs */
+
+.form-group input {
   display: block;
   width: 100%;
-  padding: 14px;
-  margin: 0 auto;
-  border: 1px solid #B8C2D1;
-  border-radius: 6px;
+  min-height: 44px;
+  padding: 10px 12px;
+  margin-top: 5px;
+  border: 1px solid #CCCCCC;
+  border-radius: 4px;
   background-color: var(--white);
   color: var(--text);
   font-family: Arial, Helvetica, sans-serif;
-  font-size: 17px;
-  text-align: left;
+  font-size: 1rem;
 }
 
-.form-group input {
-  min-height: 50px;
-}
+
+/* Message box */
 
 .form-group textarea {
-  min-height: 170px;
+  display: block;
+  width: 100%;
+  min-height: 140px;
+  padding: 10px 12px;
+  margin-top: 5px;
+  border: 1px solid #CCCCCC;
+  border-radius: 4px;
+  background-color: var(--white);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
   resize: vertical;
 }
+
+
+/* Form focus effect */
 
 .form-group input:focus,
 .form-group textarea:focus {
@@ -454,92 +464,106 @@ section {
   box-shadow: 0 0 0 3px rgba(57, 133, 237, 0.15);
 }
 
+
+/* Submit button */
+
 .submit-button {
   display: block;
   width: 100%;
-  margin: 15px auto 0;
-  padding: 15px;
+  margin-top: 15px;
+  padding: 12px;
   background-color: var(--blue);
   color: var(--white);
   border: none;
-  border-radius: 6px;
-  font-size: 17px;
-  font-weight: bold;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 700;
   cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 
 .submit-button:hover {
   background-color: var(--blue-hover);
 }
 
+.submit-button:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+}
+
 .form-note {
   margin-top: 12px;
   color: var(--muted);
-  font-size: 14px;
-  text-align: center;
+  font-size: 0.85rem;
 }
 
-/* =========================================
+
+/* ========================================
    FOOTER
-   ========================================= */
+======================================== */
 
 .site-footer {
-  background-color: var(--navy);
+  background-color: #0A111D;
   color: var(--white);
-  padding: 30px 20px;
+  padding: 40px 6%;
   text-align: center;
 }
 
 .site-footer p {
-  color: #E1E7F0;
+  color: #B8C3D3;
+  font-size: 0.9rem;
 }
 
-.social-icons {
-  margin-top: 15px;
-}
-
-.social-icons a {
-  display: inline-block;
+.site-footer a {
+  color: var(--white);
   margin: 0 10px;
 }
 
-.social-icons img {
+.site-footer a:hover {
+  color: var(--blue);
+}
+
+.site-footer .social-icons {
+  margin: 18px 0;
+}
+
+.site-footer .social-icons img {
   width: 30px;
   height: 30px;
   object-fit: contain;
 }
 
-.footer-nav {
-  margin-top: 20px;
+.site-footer .footer-nav {
+  margin: 20px 0;
 }
 
-.footer-nav a {
-  color: var(--white);
-  margin: 0 10px;
-}
 
-.footer-nav a:hover {
-  color: var(--blue);
-  text-decoration: underline;
-}
-
-/* =========================================
-   TABLET RESPONSIVE STYLES
-   ========================================= */
+/* ========================================
+   TABLET LAYOUT
+======================================== */
 
 @media (max-width: 900px) {
+
+  .service-grid,
   .process-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .hero {
+    padding: 80px 20px;
+  }
+
 }
 
-/* =========================================
-   MOBILE RESPONSIVE STYLES
-   ========================================= */
+
+/* ========================================
+   MOBILE LAYOUT
+======================================== */
 
 @media (max-width: 600px) {
+
   .site-header {
-    padding: 15px;
+    padding: 18px 5%;
   }
 
   .topnav {
@@ -547,33 +571,24 @@ section {
     gap: 15px;
   }
 
-  .brand {
-    justify-content: center;
-  }
-
   .nav-links {
     justify-content: center;
-    flex-wrap: wrap;
-    gap: 15px;
+    gap: 18px;
   }
 
   .hero {
-    padding: 60px 20px;
+    padding: 65px 20px;
   }
 
   .hero h1 {
-    font-size: 2rem;
-  }
-
-  .hero p {
-    font-size: 1rem;
+    font-size: 2.2rem;
   }
 
   section {
-    padding: 50px 15px;
+    padding: 55px 5%;
   }
 
-  .section-heading h2 {
+  section h2 {
     font-size: 1.8rem;
   }
 
@@ -583,12 +598,18 @@ section {
     grid-template-columns: 1fr;
   }
 
+  .site-footer .footer-nav a {
+    display: inline-block;
+    margin: 6px 8px;
+  }
+
+  /* Contact form mobile adjustments */
+
   .contact-section {
-    padding: 50px 15px;
+    padding: 50px 5%;
   }
 
   .contact-form {
-    max-width: 500px;
     padding: 22px 18px;
   }
 
@@ -596,12 +617,4 @@ section {
     font-size: 1.8rem;
   }
 
-  .cta-section h2 {
-    font-size: 1.8rem;
-  }
-
-  .footer-nav a {
-    display: inline-block;
-    margin: 5px 8px;
-  }
 }
