@@ -1,6 +1,7 @@
 
 /* ========================================
-   DKM GRAPHICS - HOMEPAGE STYLESHEET
+   DKM GRAPHICS - MAIN STYLESHEET
+
    Color palette:
    Navy:        #101827
    Electric:    #3985ED
@@ -8,7 +9,8 @@
    White:       #FFFFFF
 ======================================== */
 
-/* ---------- Global styles ---------- */
+
+/* ---------- Color variables ---------- */
 
 :root {
   --navy: #101827;
@@ -19,8 +21,11 @@
   --white: #FFFFFF;
   --text: #263449;
   --muted: #667085;
-  --border: #E2E7EF;
+  --border: #D5DCE7;
 }
+
+
+/* ---------- Global styles ---------- */
 
 * {
   box-sizing: border-box;
@@ -54,7 +59,10 @@ img {
   height: auto;
 }
 
-/* ---------- Header and navigation ---------- */
+
+/* ========================================
+   HEADER AND NAVIGATION
+======================================== */
 
 .site-header {
   background-color: var(--navy);
@@ -98,7 +106,10 @@ img {
   color: var(--blue);
 }
 
-/* ---------- Hero section ---------- */
+
+/* ========================================
+   HERO SECTION
+======================================== */
 
 .hero {
   background-color: var(--navy);
@@ -128,7 +139,10 @@ img {
   border-radius: 12px;
 }
 
-/* ---------- Buttons ---------- */
+
+/* ========================================
+   BUTTONS
+======================================== */
 
 .button,
 .button-primary,
@@ -163,7 +177,10 @@ img {
   color: var(--white);
 }
 
-/* ---------- General section styling ---------- */
+
+/* ========================================
+   GENERAL SECTIONS
+======================================== */
 
 section {
   padding: 75px 6%;
@@ -184,7 +201,10 @@ section > p {
   font-size: 1.05rem;
 }
 
-/* ---------- Services section ---------- */
+
+/* ========================================
+   SERVICES SECTION
+======================================== */
 
 .services {
   background-color: var(--white);
@@ -224,7 +244,10 @@ section > p {
   font-size: 0.95rem;
 }
 
-/* ---------- Portfolio section ---------- */
+
+/* ========================================
+   PORTFOLIO SECTION
+======================================== */
 
 .portfolio {
   background-color: var(--light-gray);
@@ -257,7 +280,21 @@ section > p {
   margin-bottom: 18px;
 }
 
-/* ---------- About section ---------- */
+.portfolio-card img {
+  display: block;
+  width: 100%;
+  max-width: 350px;
+  height: 250px;
+  object-fit: contain;
+  margin: 20px auto 0;
+  border-radius: 8px;
+  background-color: var(--white);
+}
+
+
+/* ========================================
+   ABOUT SECTION
+======================================== */
 
 .about {
   background-color: var(--white);
@@ -271,7 +308,10 @@ section > p {
   font-size: 1.05rem;
 }
 
-/* ---------- Process section ---------- */
+
+/* ========================================
+   DEVELOPMENT PROCESS
+======================================== */
 
 .process {
   background-color: var(--light-gray);
@@ -303,7 +343,10 @@ section > p {
   font-size: 0.95rem;
 }
 
-/* ---------- Call to action ---------- */
+
+/* ========================================
+   CALL TO ACTION
+======================================== */
 
 .cta-section {
   background-color: var(--navy);
@@ -320,7 +363,144 @@ section > p {
   margin-bottom: 25px;
 }
 
-/* ---------- Footer ---------- */
+
+/* ========================================
+   CONTACT PAGE
+======================================== */
+
+.contact-section {
+  background-color: var(--light-gray);
+  padding: 75px 20px;
+}
+
+.contact-intro {
+  max-width: 700px;
+  margin: 0 auto 35px;
+  text-align: center;
+}
+
+.contact-intro h2 {
+  color: var(--navy);
+  font-size: 2.2rem;
+  margin-bottom: 12px;
+}
+
+.contact-intro p {
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+
+/* Contact form container */
+
+.contact-form {
+  max-width: 650px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 30px;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(16, 24, 39, 0.06);
+}
+
+
+/* Individual form fields */
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+
+/* Text inputs */
+
+.form-group input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  margin-top: 5px;
+  border: 1px solid #CCCCCC;
+  border-radius: 4px;
+  background-color: var(--white);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+}
+
+
+/* Message box */
+
+.form-group textarea {
+  display: block;
+  width: 100%;
+  min-height: 140px;
+  padding: 10px 12px;
+  margin-top: 5px;
+  border: 1px solid #CCCCCC;
+  border-radius: 4px;
+  background-color: var(--white);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  resize: vertical;
+}
+
+
+/* Form focus effect */
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(57, 133, 237, 0.15);
+}
+
+
+/* Submit button */
+
+.submit-button {
+  display: block;
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  background-color: var(--blue);
+  color: var(--white);
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.submit-button:hover {
+  background-color: var(--blue-hover);
+}
+
+.submit-button:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+}
+
+.form-note {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+
+/* ========================================
+   FOOTER
+======================================== */
 
 .site-footer {
   background-color: #0A111D;
@@ -357,9 +537,13 @@ section > p {
   margin: 20px 0;
 }
 
-/* ---------- Tablet layout ---------- */
+
+/* ========================================
+   TABLET LAYOUT
+======================================== */
 
 @media (max-width: 900px) {
+
   .service-grid,
   .process-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -368,11 +552,16 @@ section > p {
   .hero {
     padding: 80px 20px;
   }
+
 }
 
-/* ---------- Mobile layout ---------- */
+
+/* ========================================
+   MOBILE LAYOUT
+======================================== */
 
 @media (max-width: 600px) {
+
   .site-header {
     padding: 18px 5%;
   }
@@ -413,123 +602,9 @@ section > p {
     display: inline-block;
     margin: 6px 8px;
   }
-}
 
+  /* Contact form mobile adjustments */
 
-/* ========================================
-   CONTACT PAGE
-======================================== */
-
-.contact-section {
-  background-color: var(--light-gray);
-  padding: 75px 20px;
-}
-
-.contact-intro {
-  max-width: 700px;
-  margin: 0 auto 35px;
-  text-align: center;
-}
-
-.contact-intro h2 {
-  color: var(--navy);
-  font-size: 2.2rem;
-  margin-bottom: 12px;
-}
-
-.contact-intro p {
-  color: var(--muted);
-  font-size: 1.05rem;
-}
-
-/* Contact form container */
-
-.contact-form {
-  max-width: 650px;
-  margin: 0 auto;
-  padding: 35px;
-  background-color: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: 0 8px 25px rgba(16, 24, 39, 0.06);
-}
-
-/* Form fields */
-
-.form-group {
-  margin-bottom: 22px;
-}
-
-.form-group label {
-  display: block;
-  margin-bottom: 8px;
-  color: var(--navy);
-  font-weight: 700;
-}
-
-.form-group input,
-.form-group textarea {
-  display: block;
-  width: 100%;
-  padding: 13px 15px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background-color: var(--white);
-  color: var(--text);
-  font-family: inherit;
-  font-size: 1rem;
-  transition: border-color 0.2s ease,
-              box-shadow 0.2s ease;
-}
-
-.form-group input:focus,
-.form-group textarea:focus {
-  outline: none;
-  border-color: var(--blue);
-  box-shadow: 0 0 0 3px rgba(57, 133, 237, 0.15);
-}
-
-.form-group textarea {
-  resize: vertical;
-  min-height: 150px;
-}
-
-/* Submit button */
-
-.submit-button {
-  display: block;
-  width: 100%;
-  padding: 14px 20px;
-  border: none;
-  border-radius: 6px;
-  background-color: var(--blue);
-  color: var(--white);
-  font-size: 1rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color 0.2s ease,
-              transform 0.2s ease;
-}
-
-.submit-button:hover {
-  background-color: var(--blue-hover);
-  transform: translateY(-2px);
-}
-
-.submit-button:focus-visible {
-  outline: 3px solid var(--navy);
-  outline-offset: 3px;
-}
-
-.form-note {
-  margin-top: 15px;
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-
-/* Mobile contact form */
-
-@media (max-width: 600px) {
   .contact-section {
     padding: 50px 5%;
   }
@@ -541,5 +616,5 @@ section > p {
   .contact-intro h2 {
     font-size: 1.8rem;
   }
-}
 
+}
